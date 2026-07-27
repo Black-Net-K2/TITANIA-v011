@@ -1,0 +1,125 @@
+:root {
+  --bg: #050709; --bg2: #090C0F; --bg3: #0D1114; --bg4: #111619;
+  --b1: rgba(255,255,255,0.05); --b2: rgba(255,255,255,0.09); --b3: rgba(255,255,255,0.14);
+  --txt: #B0BEC8; --txh: #EDF2F6; --txd: #485460;
+  --gold: #C49A38; --gold2: #DDB84E;
+  --grn: #28C87A; --red: #D94848; --amb: #D48828; --blue: #4A9EE0; --pur: #9B7AE8;
+}
+
+*{ margin: 0; padding: 0; box-sizing: border-box; -webkit-tap-highlight-color: transparent; }
+html{ font-size: 15px; scroll-behavior: smooth; }
+body{ font-family: 'DM Mono', monospace; background: var(--bg); color: var(--txt); min-height: 100vh; overflow-x: hidden; }
+
+/* =========================================================================
+   1. NAVEGACIÓN Y CONFIGURACIÓN GLOBAL DE COMPONENTES (Layout Base)
+   ========================================================================= */
+nav { display: flex; align-items: center; gap: 10px; padding: 18px 18px 14px; border-bottom: 1px solid var(--b1); position: sticky; top: 0; background: rgba(5,7,9,0.96); backdrop-filter: blur(12px); z-index: 200; }
+.logo { font-family: 'Cormorant', serif; font-size: 22px; font-weight: 700; color: var(--txh); letter-spacing: .18em; }
+.dot { width: 5px; height: 5px; border-radius: 50%; background: var(--gold); box-shadow: 0 0 8px var(--gold); animation: blink 2.5s ease-in-out infinite; }
+@keyframes blink { 0%, 100% { opacity: 1 } 50% { opacity: .2 } }
+.vtag { margin-left: auto; font-size: 8px; letter-spacing: .4em; text-transform: uppercase; color: var(--txd); padding: 4px 10px; border: 1px solid var(--b1); }
+.mem-badge { font-size: 8px; letter-spacing: .3em; text-transform: uppercase; padding: 4px 10px; border: 1px solid rgba(40,200,122,.2); color: var(--grn); cursor: pointer; background: rgba(40,200,122,.04); transition: all .2s; }
+.mem-badge:active { background: rgba(40,200,122,.1); }
+.back-btn { display: none; align-items: center; gap: 6px; font-size: 11px; color: var(--txd); cursor: pointer; padding: 4px 2px; border: none; background: transparent; font-family: 'DM Mono', monospace; transition: color .2s; -webkit-appearance: none; flex-shrink: 0; }
+.back-btn:active { color: var(--txh); }
+.back-btn .back-arrow { font-size: 16px; line-height: 1; color: var(--gold); }
+
+/* SISTEMA DE PANTALLAS */
+.scr { display: none; }
+.scr.on { display: block; }
+
+/* CLASES DE COLORES EN TEXTOS */
+.text-green { color: var(--grn) !important; }
+.text-amber { color: var(--amb) !important; }
+.text-red { color: var(--red) !important; }
+.text-blue { color: var(--blue) !important; }
+.text-gold { color: var(--gold) !important; }
+.text-purple { color: var(--pur) !important; }
+.text-highlight { color: var(--txh) !important; }
+.empty-state-text { font-size: 11px; color: var(--txd); font-style: italic; padding: 4px 0; }
+
+/* =========================================================================
+   2. ESTRUCTURA DE LA PÁGINA DE INICIO (Home Screen)
+   ========================================================================= */
+#home { padding: 32px 18px 60px; max-width: 580px; margin: 0 auto; }
+.ey { font-size: 9px; letter-spacing: .5em; text-transform: uppercase; color: var(--gold); display: flex; align-items: center; gap: 10px; margin-bottom: 14px; }
+.ey::before { content: ''; width: 18px; height: 1px; background: var(--gold); }
+.htitle { font-family: 'Cormorant', serif; font-size: clamp(34px, 10vw, 52px); font-weight: 700; color: var(--txh); line-height: 1.05; margin-bottom: 12px; }
+.htitle em { font-style: italic; color: var(--gold); }
+.hsub { font-size: 12px; color: var(--txd); line-height: 1.8; margin-bottom: 32px; }
+.fbadge { display: inline-flex; align-items: center; gap: 6px; padding: 6px 14px; border: 1px solid rgba(40,200,122,.25); background: rgba(40,200,122,.06); color: var(--grn); font-size: 9px; letter-spacing: .35em; text-transform: uppercase; margin-bottom: 32px; }
+.fcard { background: var(--bg2); border: 1px solid var(--b1); padding: 22px 18px; margin-bottom: 10px; }
+.flbl { font-size: 8px; letter-spacing: .45em; text-transform: uppercase; color: var(--txd); display: block; margin-bottom: 8px; }
+.finp { width: 100%; background: var(--bg3); border: 1px solid var(--b1); color: var(--txh); font-family: 'DM Mono', monospace; font-size: 13px; padding: 12px 14px; outline: none; border-radius: 0; -webkit-appearance: none; transition: border-color .2s; }
+.finp:focus { border-color: var(--gold); }
+.finp::placeholder { color: var(--txd); }
+.ferr { display: none; padding: 12px 14px; background: rgba(217,72,72,.06); border: 1px solid rgba(217,72,72,.25); color: var(--red); font-size: 11px; line-height: 1.6; margin-top: 10px; }
+.gbtn { width: 100%; background: var(--gold); color: var(--bg); font-family: 'DM Mono', monospace; font-size: 10px; font-weight: 500; letter-spacing: .4em; text-transform: uppercase; padding: 16px; border: none; cursor: pointer; border-radius: 0; margin-top: 16px; transition: background .2s; -webkit-appearance: none; }
+.gbtn:active { background: var(--gold2); }
+.gbtn:disabled { opacity: .35; cursor: not-allowed; }
+
+/* MULTI-INPUTS EN HOME */
+.count-card { background: var(--bg2); border: 1px solid rgba(196,154,56,.2); padding: 20px 18px; margin-bottom: 10px; }
+.count-row { display: flex; align-items: center; gap: 0; margin: 12px 0 16px; }
+.cnt-btn { width: 44px; height: 44px; background: var(--bg3); border: 1px solid var(--b1); color: var(--txh); font-family: 'DM Mono', monospace; font-size: 20px; cursor: pointer; display: flex; align-items: center; justify-content: center; flex-shrink: 0; border-radius: 0; transition: all .2s; -webkit-appearance: none; }
+.cnt-btn:active { background: rgba(196,154,56,.15); border-color: var(--gold); }
+.cnt-display { flex: 1; height: 44px; background: var(--bg); border-top: 1px solid var(--b1); border-bottom: 1px solid var(--b1); display: flex; align-items: center; justify-content: center; font-family: 'Cormorant', serif; font-size: 36px; font-weight: 700; color: var(--gold); letter-spacing: -.02em; }
+.repo-input-row { display: flex; align-items: center; gap: 8px; margin-bottom: 8px; }
+.repo-idx { font-family: 'Cormorant', serif; font-size: 20px; font-weight: 700; color: var(--txd); width: 24px; text-align: center; flex-shrink: 0; }
+.repo-input-row.primary .repo-idx { color: var(--gold); }
+
+/* =========================================================================
+   3. ESTRUCTURA BASE DE LAS TARJETAS (Cards Modernas Semánticas)
+   ========================================================================= */
+.card { background: var(--bg2); border: 1px solid var(--b1); border-radius: 6px; margin-bottom: 16px; overflow: hidden; }
+.card-header { padding: 14px 16px; border-bottom: 1px solid var(--b1); display: flex; align-items: center; justify-content: space-between; }
+.header-label { font-size: 8px; letter-spacing: .45em; text-transform: uppercase; color: var(--txh); font-weight: bold; }
+.header-sublabel-right { font-size: 9px; color: var(--txd); letter-spacing: .2em; font-family: monospace; }
+.header-badge { color: white; padding: 2px 6px; border-radius: 4px; font-size: 11px; font-weight: bold; }
+.card-body { padding: 16px; }
+
+/* BARRAS DE PROGRESO DE LOS COMPONENTES */
+.progress-bar-container { height: 3px; background-color: var(--b2); margin: 4px 0 2px; width: 100%; position: relative; }
+.progress-bar-fill { height: 100%; transition: width 0.4s ease-in-out; }
+.progress-bar-fill.status-green { background-color: var(--grn); }
+.progress-bar-fill.status-amber { background-color: var(--amb); }
+.progress-bar-fill.status-red   { background-color: var(--red); }
+
+/* FILAS DE INFORMACIÓN COMUNES (Sidebar & Cards) */
+.sr { display: flex; justify-content: space-between; align-items: center; padding: 8px 0; border-bottom: 1px solid var(--b1); font-size: 12px; }
+.sr:last-child { border-bottom: none; }
+.sk { color: var(--txd); }
+.sv { color: var(--txh); text-align: right; }
+
+/* =========================================================================
+   4. DISEÑO ESPECÍFICO DE COMPONENTES DEL PANEL DE CONTROL (Dashboard)
+   ========================================================================= */
+
+/* PANEL PRINCIPAL DE ENTRADA (Dashboard Layout de Dos Columnas) */
+#res { display: grid; grid-template-columns: 1fr 280px; gap: 20px; padding: 24px 18px 60px; max-width: 1100px; margin: 0 auto; }
+.dashboard-main-column { min-width: 0; }
+.dashboard-sidebar-column { min-width: 0; }
+
+/* COMPONENTE: CLASIFICACIÓN DE PROYECTO */
+.classification-card.type-ml .border-dynamic { background-color: rgba(155, 122, 232, 0.04); }
+.classification-card.type-ml .dynamic-color { color: var(--pur); }
+.classification-card.type-edu .border-dynamic { background-color: rgba(74, 158, 224, 0.04); }
+.classification-card.type-edu .dynamic-color { color: var(--blue); }
+.classification-card.type-lib .border-dynamic { background-color: rgba(196, 154, 56, 0.04); }
+.classification-card.type-lib .dynamic-color { color: var(--gold); }
+.classification-card.type-proto .border-dynamic { background-color: rgba(212, 136, 40, 0.04); }
+.classification-card.type-proto .dynamic-color { color: var(--amb); }
+.classification-card.type-prod .border-dynamic { background-color: rgba(40, 200, 122, 0.04); }
+.classification-card.type-prod .dynamic-color { color: var(--grn); }
+
+/* COMPONENTE: MANTENIBILIDAD */
+.maintainability-metric-row { margin-bottom: 16px; }
+.metric-header { display: flex; justify-content: space-between; margin-bottom: 5px; }
+.metric-label-text { font-size: 10px; color: var(--txt); }
+.metric-value-number { font-family: 'Cormorant', serif; font-size: 16px; font-weight: 700; }
+.metric-description-text { font-size: 9px; color: var(--txd); margin-top: 4px; line-height: 1.4; }
+
+.risk-summary-box { padding: 10px 12px; background: var(--bg3); margin-top: 14px; border-left: 2px solid var(--b1); }
+.risk-summary-box.risk-high { border-left-color: var(--red); }
+.risk-summary-box.risk-high .risk-box-title { color: var(--red); }
+.risk-summary-box.risk-med  { border-left-color: var(--amb); }
